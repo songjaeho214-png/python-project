@@ -1,0 +1,19 @@
+import requests
+
+url = "https://kauth.kakao.com/ouath/token"
+
+data = {
+    "grant_type" : "authorization_code",
+    "client_id" : "6f45db55e9cfa0773426970aa311129f",
+    "redirect_uri" : "https://localhost.com", 
+    "code" : "idq05vHXaNM5njuZo6I6PdrDFxfR1f4IfYq63QJJWBPZfyJZ0xmGWwAAAAQKDRXYAAABnDXMWZ8Bl6J2VXah6g"
+}
+
+response = requests.post(url, data=data)
+
+#요청에 실패했다면,
+if response.status_code != 200:
+    print("error! because", response.json())
+else: # 성공했다면,
+    tokens = response.json()
+    print(tokens)
